@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Fonte proprietária da Kärcher (Klean) — carregada localmente quando disponível.
+   Caso contrário, cai para Clan Pro (CDN) e depois stack de sistema geometrico. */
+@font-face {
+  font-family: "Klean";
+  src: local("Klean"), local("Klean-Regular");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-brand-ink: #161922;
+  --color-brand-yellow: #FFED00;
+  --color-brand-yellow-dark: #E6DE00;
+  --color-accent: #238C96;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F0F1F3;
+  --color-border: #D5D8DD;
+  --color-border-soft: #E8EAED;
+  --color-text-muted: #555555;
+  --color-text-secondary: #626262;
+}
+
+@layer base {
+  :root {
+    --brand-yellow: #FFED00;
+    --brand-yellow-dark: #E6DE00;
+    --brand-ink: #161922;
+    --surface: #FFFFFF;
+    --surface-muted: #F0F1F3;
+    --border: #D5D8DD;
+    --border-soft: #E8EAED;
+    --text-muted: #555555;
+    --text-secondary: #626262;
+    --accent: #238C96;
+
+    --background: var(--surface);
+    --foreground: var(--brand-ink);
+    --font-klean: "Klean", "Clan Pro", "Century Gothic", "Futura", "Segoe UI", Arial, sans-serif;
+    --font-sans: var(--font-klean);
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-hero-fade {
+    animation: hero-fade 450ms ease-out both;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.01);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade {
+    animation: none;
+  }
+}
